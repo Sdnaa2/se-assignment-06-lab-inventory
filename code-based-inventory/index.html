@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MakerLab-B204 — Campus Lab Equipment Inventory Checker</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <span class="hero-tag">SE Assignment #06 • Code-Based Track (TypeScript + Vite)</span>
+        <h1>MakerLab-B204 — Lab Equipment Inventory Checker</h1>
+        <p>Deterministic Stock &amp; Checkout Request Validator (fictional read-only catalog, zero PII).</p>
+      </header>
+
+      <main class="grid-layout">
+        <section class="panel" aria-labelledby="form-heading">
+          <h2 id="form-heading">Checkout Request Validator</h2>
+          <form id="checkout-form" novalidate>
+            <div class="field">
+              <label for="item-code">Equipment Code</label>
+              <input id="item-code" name="itemCode" type="text" value="EQ-101" autocomplete="off" />
+              <span class="hint">Format: EQ-101 to EQ-104 (or click a code in the catalog).</span>
+            </div>
+
+            <div class="field">
+              <label for="quantity">Requested Quantity (units)</label>
+              <input id="quantity" name="quantity" type="text" value="2" autocomplete="off" />
+              <span class="hint">Whole positive integer; subject to item max/request and stock.</span>
+            </div>
+
+            <div class="field">
+              <label for="duration-days">Loan Duration (days)</label>
+              <input id="duration-days" name="durationDays" type="text" value="7" autocomplete="off" />
+              <span class="hint">Allowed range: 1 to 14 whole days.</span>
+            </div>
+
+            <div class="toggle-field">
+              <input id="lab-lockdown" name="labLockdown" type="checkbox" />
+              <label for="lab-lockdown">Lab-Wide Lockdown (Maintenance / Audit Hold)</label>
+            </div>
+
+            <div class="actions">
+              <button type="submit" id="check-btn" class="btn btn-primary">Check Availability</button>
+              <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+
+          <div id="result-container" class="result-card result-idle" role="status" aria-live="polite">
+            Enter equipment code, quantity, and loan duration, then click Check Availability.
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading">Read-Only Equipment Catalog</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Equipment</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Max/Req</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+          <p class="footnote">
+            Catalog data is synthetic and read-only. Availability checks compute projected remaining stock without mutating stored counts.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

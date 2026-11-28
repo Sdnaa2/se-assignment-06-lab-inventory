@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Software Engineering - Assignment #06 - AI Evidence Appendix | Kalenuly Bekzat (24B031047)</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    body {
+      font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.5;
+      font-size: 10.2pt;
+      margin: 0 auto;
+      max-width: 680px;
+      padding: 12px 10px 30px;
+    }
+    .cover {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 18px 24px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .cover h1 { margin: 0 0 4px; font-size: 16pt; color: #ffffff; }
+    .cover p { margin: 0; font-size: 10pt; color: #cbd5e1; }
+    h2 {
+      font-size: 12.5pt;
+      color: #1e3a8a;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin: 10px 0 14px;
+      font-size: 8.4pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+    code {
+      font-family: "DejaVu Sans Mono", Consolas, monospace;
+      font-size: 8.1pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+    .callout {
+      background: #f8fafc;
+      border-left: 4px solid #1d4ed8;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <h1>Software Engineering — Assignment #06: AI-Use Record &amp; Evidence</h1>
+    <p>Student: Kalenuly Bekzat (24B031047) | Group: CSS (Wed 08:00–09:00) | Application: Campus Lab Equipment Inventory Checker</p>
+  </div>
+
+  <div class="callout">
+    <strong>AI Assistant Indicated (Slide 29):</strong> <strong>Antigravity Agentic IDE (Google Gemini)</strong> — used on <strong>November 26, 2026</strong> across contract drafting, code-based implementation, read-only agentic code review, security verification, and Appsmith low-code construction/testing. Every AI output was independently inspected, verified via reproducible commands/tests/screenshots, and approved prior to inclusion.
+  </div>
+
+  <h2>1. Chronological AI-Use Record (Tool, Date, Prompts, Outputs, Problems Found, Changes &amp; Verification)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%;">Session / Date</th>
+        <th style="width:14%;">Tool &amp; Mode</th>
+        <th style="width:18%;">Prompt Summary</th>
+        <th style="width:18%;">Output Used</th>
+        <th style="width:20%;">Problems Found &amp; Changes Made</th>
+        <th style="width:20%;">Verification Sources</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>S-01</strong><br />2026-11-26<br />22:25–22:28</td>
+        <td>Antigravity IDE (Google Gemini)</td>
+        <td>Define a fresh, non-sensitive application contract (<code>MakerLab-B204</code> Inventory Checker), 150–250 word scope, AC1–AC6, 9 common test cases (<code>T1–T9</code>), and PlantUML architecture &amp; threat model diagrams.</td>
+        <td><code>docs/Feature_Contract_and_Test_Suite.md</code>, <code>diagrams/architecture_comparison.puml</code>, <code>diagrams/threat_model.puml</code>.</td>
+        <td>Initial heading label listed 198 words while actual Python word count was 189 words; corrected heading to match exact count (189 words, strictly inside 150–250).</td>
+        <td>Python word-count check (<code>189</code> words); cross-check against Assignment #06 Slides 8–11 &amp; 16–17.</td>
+      </tr>
+      <tr>
+        <td><strong>S-02</strong><br />2026-11-26<br />22:28–22:31</td>
+        <td>Antigravity IDE (Google Gemini)</td>
+        <td>Scaffold baseline repo (<code>v0.1.0-baseline</code>) and implement separated TypeScript/Vite code-based Inventory Checker (<code>v0.1.1-initial</code>) with <code>validation.ts</code>, <code>inventory.ts</code>, <code>ui.ts</code>, and initial Vitest suite.</td>
+        <td>Commits <code>5007e72</code> (<code>v0.1.0-baseline</code>) and <code>557c89c</code> (<code>v0.1.1-initial</code>) in <code>code-based-inventory/</code>.</td>
+        <td>Initial draft passed 9/9 logic tests, but subsequent audit exposed critical reflected DOM XSS (<code>F-01</code>), missing <code>quantity &lt;= 1000</code> cap (<code>F-02</code>), permissive <code>Number()</code> parsing (<code>F-03</code>), mutable catalog (<code>F-05</code>), and 0% DOM tests (<code>F-07</code>).</td>
+        <td><code>git tag</code> inspection; <code>npm run test</code> (9/9 initial), <code>tsc --noEmit</code>, <code>eslint</code>, <code>vite build</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>S-03</strong><br />2026-11-26<br />22:31–22:34</td>
+        <td>Antigravity Read-Only <code>research</code> Subagent (Google Gemini)</td>
+        <td>Perform strictly <strong>read-only</strong> agentic code review of <code>v0.1.1-initial</code> (no automatic edits) across correctness, security, maintainability, testing, and failure handling.</td>
+        <td>Structured 8-finding review report (<code>F-01</code>–<code>F-08</code>) archived in <code>docs/Agentic_Code_Review_Log.md</code>.</td>
+        <td>Human triage revealed 6 confirmed findings, 1 plausible/UI-unreachable finding (<code>F-04</code> checkbox string coercion), and 1 unsupported active-exploit claim (<code>F-01b</code> hardcoded catalog table XSS).</td>
+        <td>Pre-fix TDD suite (<code>tests/review_and_security.test.ts</code>) failed <strong>7/7</strong> on <code>v0.1.1-initial</code>, proving live <code>&lt;img onerror=...&gt;</code> injection and parsing bugs.</td>
+      </tr>
+      <tr>
+        <td><strong>S-04</strong><br />2026-11-26<br />22:35–22:38</td>
+        <td>Antigravity IDE (Google Gemini)</td>
+        <td>Remediate all confirmed review findings (<code>F-01..F-08</code>), harden <code>validation.ts</code> &amp; <code>ui.ts</code>, deep-freeze catalog, and run SAST + SCA (<code>npm audit</code>).</td>
+        <td>Commit <code>026d128</code> (<code>v0.2.0-reviewed</code>); <code>docs/Security_Assessment.md</code>.</td>
+        <td>Eliminated all <code>innerHTML</code> sinks and raw code echo; enforced strict <code>/^\d+$/</code> + <code>1..1000</code> bounds; froze catalog; synced <code>README.md</code>; documented 3 transitive <code>vitest</code> devDependency advisories honestly.</td>
+        <td><code>npm run test</code> (<strong>17/17</strong> pass), <code>tsc</code> (0 err), <code>eslint</code> (0 err), regex sink/secret scan (0 hits), <code>npm audit</code> verbatim output.</td>
+      </tr>
+      <tr>
+        <td><strong>S-05</strong><br />2026-11-26<br />22:38–22:44</td>
+        <td>Antigravity Browser Agent (Google Gemini)</td>
+        <td>Verify Code-Based app live at <code>http://127.0.0.1:4176/</code> across <code>T1–T9</code> + live XSS payloads and capture UI screenshots.</td>
+        <td>5 verified screenshots (<code>01_code_*</code>–<code>05_code_*</code>) and live <code>T1–T9</code> table.</td>
+        <td>Verified zero console errors, zero alert dialogs, zero injected DOM tags, and immutable catalog <code>[4, 8, 1, 0]</code> after repeated checks.</td>
+        <td>Host-verified <code>BROWSER_HOST_FACTS</code> (<code>http://127.0.0.1:4176</code>) and visual inspection of PNG screenshots.</td>
+      </tr>
+      <tr>
+        <td><strong>S-06</strong><br />2026-11-26<br />22:45–23:17</td>
+        <td>Antigravity Browser Agent (Google Gemini)</td>
+        <td>Build identical <strong>Lab Inventory Checker</strong> in Appsmith Cloud (Free Plan), deploy publicly, execute <code>T1–T9</code> + XSS live, screenshot, and export JSON DSL.</td>
+        <td>Live public URL, <code>low-code-appsmith/Lab_Inventory_Checker.json</code> (69,874 B), 6 screenshots (<code>06_appsmith_*</code>–<code>11_appsmith_*</code>).</td>
+        <td>Resolved Appsmith FLUID canvas spacing/overlaps and Switch default ON behavior (~11 min layout debugging); chose Text inputs over Number inputs for DAST parity; documented Business-tier RBAC restriction.</td>
+        <td>Host-verified <code>BROWSER_HOST_FACTS</code> (<code>https://app.appsmith.com</code>); Python AST/regex audit of exported JSON (0 datasources, 0 sinks, 0 secrets); visual inspection of screenshots.</td>
+      </tr>
+      <tr>
+        <td><strong>S-07</strong><br />2026-11-26<br />23:17–23:25</td>
+        <td>Antigravity IDE (Google Gemini)</td>
+        <td>Compile final report, measured comparison matrix, release decision, 150–200 word reflection, PDF/DOCX exports, and submission package.</td>
+        <td><code>A6_Kalenuly_Bekzat_Report.html/.pdf/.docx</code>, <code>AI_Evidence.html/.pdf/.docx</code>, submission ZIP.</td>
+        <td>Verified exact word counts for Task #01 scope (189 words, target 150–250) and Task #08 reflection (target 150–200) via Python script; verified zero secrets/PII across all packaged files.</td>
+        <td>Automated Python word-count verification, LibreOffice PDF/DOCX export verification, and archive inspection.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Independent Human Approval &amp; Verification Commands</h2>
+  <p>Every technical claim in the Assignment #06 report can be reproduced locally in under 15 seconds using these commands inside <code>code-based-inventory/</code>:</p>
+  <ul>
+    <li><code>git log --oneline --decorate</code> &rarr; verifies <code>v0.1.0-baseline</code> (<code>5007e72</code>), <code>v0.1.1-initial</code> (<code>557c89c</code>), and <code>v0.2.0-reviewed</code> (<code>026d128</code>).</li>
+    <li><code>git diff --stat v0.1.1-initial..v0.2.0-reviewed</code> &rarr; confirms exact lines changed during agentic code review remediation.</li>
+    <li><code>npm run test &amp;&amp; npm run typecheck &amp;&amp; npm run lint &amp;&amp; npm run build</code> &rarr; confirms 17/17 passing tests, 0 TypeScript/ESLint errors, and clean production bundle.</li>
+    <li><code>npm audit</code> &rarr; reproduces the exact 3 transitive <code>devDependency</code> advisories (0 production dependencies).</li>
+    <li>Open <a href="https://app.appsmith.com/app/lab-inventory-checker/page1-6b08703ccb5c8687d9437042"><code>https://app.appsmith.com/app/lab-inventory-checker/page1-6b08703ccb5c8687d9437042</code></a> &rarr; verifies the live Low-Code Free-Plan deployment directly.</li>
+  </ul>
+
+</body>
+</html>

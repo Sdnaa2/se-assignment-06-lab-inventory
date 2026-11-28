@@ -1,0 +1,51 @@
+@startuml
+title Assignment #06 — Code-Based vs. Low-Code Architecture (Campus Lab Equipment Inventory Checker)
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam packageStyle rectangle
+
+actor "Student / Lab Assistant" as User
+
+package "Shared Feature Contract (Task #01 & Task #04)" #F8FAFC {
+  [Inputs:\nitemCode, quantity,\ndurationDays, labLockdown] as Inputs
+  [Frozen 4-Item Catalog:\nEQ-101 (4), EQ-102 (8),\nEQ-103 (1, Maint), EQ-104 (0)] as Catalog
+  [Common Test Suite:\nT1–T9 Identical Cases] as Tests
+}
+
+package "Track A: Code-Based Implementation (Vite + TypeScript)" #EFF6FF {
+  [index.html + ui.ts\nUser-Facing View\n(textContent only, no innerHTML)] as CodeUI
+  [validation.ts\nStrict Input Parser &\nBoundary Guard] as CodeVal
+  [inventory.ts\nCore Rule Engine &\nObject.freeze() Catalog] as CodeLogic
+  [Vitest Suite\nUnit + Contract + DAST Tests] as Vitest
+  [SAST / SCA Gates\ntsc + ESLint + npm audit] as Gates
+
+  CodeUI --> CodeVal : raw string inputs
+  CodeVal --> CodeLogic : validated request
+  CodeLogic --> CodeUI : CheckResult DTO
+  Vitest ..> CodeVal : verifies
+  Vitest ..> CodeLogic : verifies
+  Gates ..> CodeUI : inspects
+}
+
+package "Track B: Low-Code Implementation (Appsmith Cloud Free)" #F0FDF4 {
+  [Canvas Widgets\nInputItemCode, InputQuantity,\nInputDuration, SwitchLockdown,\nTableCatalog, TextResult] as AppUI
+  [JSObject: InventoryEngine\nvalidateInput() + evaluateRequest()\n+ runCheck() + frozen CATALOG] as AppJS
+  [Appsmith Cloud Runtime\nBuilt-in Linter + Hosted URL\n+ Exported JSON DSL] as AppRuntime
+
+  AppUI --> AppJS : widget bindings & onClick
+  AppJS --> AppUI : storeValue('lastResult')
+  AppJS --> AppRuntime : hosted execution
+}
+
+User --> CodeUI : Browser (Local Vite / Static Build)
+User --> AppUI : Browser (Appsmith Public URL)
+
+Inputs ..> CodeVal : identical schema
+Inputs ..> AppJS : identical schema
+Catalog ..> CodeLogic : deep-frozen TS array
+Catalog ..> AppJS : Object.freeze() array
+Tests ..> Vitest : automated + UI
+Tests ..> AppUI : manual live verification
+
+@enduml

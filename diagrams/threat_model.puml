@@ -1,0 +1,51 @@
+@startuml
+title Assignment #06 — Security Threat Model & Agentic Boundary Diagram (Task #06)
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+
+actor "Unauthenticated User /\nAdversarial Tester" as Attacker
+actor "Developer / Reviewer\n(Human Approval Gate)" as Dev
+
+rectangle "Trust Boundary 1: Untrusted Client Input" #FEF2F2 {
+  [Form Fields:\nitemCode, quantity,\ndurationDays, labLockdown] as FormInput
+}
+
+rectangle "Trust Boundary 2: Application Execution" #EFF6FF {
+  [Input Validator\nStrict Regex & Range Bounds] as Validator
+  [Core Inventory Engine\nImmutable Frozen Catalog] as Engine
+  [Safe Output Renderer\ntextContent / Escaped Bindings] as Output
+}
+
+rectangle "Trust Boundary 3: Supply Chain & Platform" #FFFBEB {
+  [Code-Based Dependencies\npackage-lock.json / npm audit (SCA)] as NPM
+  [Appsmith Cloud Platform\nPublic Sharing Flag & Tier RBAC] as Appsmith
+}
+
+rectangle "Trust Boundary 4: AI Agent & Developer Environment" #F5F3FF {
+  [Read-Only Review Agent\nNo File Writes / No Network] as ReviewAgent
+  [Coding & Browser Agent\nScoped Workspace & Localhost/Appsmith] as CodingAgent
+  [Untrusted External Content\nWeb Pages / Repo Files (Prompt Injection Risk)] as UntrustedText
+}
+
+Attacker -[#DC2626]-> FormInput : T-1: XSS / HTML Injection\nT-2: Numeric Overflow / Type Abuse\nT-3: Catalog Mutation / Replay
+FormInput --> Validator : raw strings
+Validator -[#16A34A]-> Engine : sanitized DTO only
+Engine --> Output : deterministic CheckResult
+
+NPM -[#D97706]-> Engine : T-4: Transitive devDependency CVEs
+Appsmith -[#D97706]-> Output : T-5: Public Share Misconfiguration\n(safe ONLY for fictional data)
+
+UntrustedText -[#9333EA]-> CodingAgent : T-6: Indirect Prompt Injection
+ReviewAgent --> Dev : Candidate Findings (Read-Only)
+CodingAgent --> Dev : Diffs & Test Outputs (Human Gate)
+
+note bottom of Engine
+  Assets Protected:
+  1. Integrity of deterministic inventory policy rules
+  2. Immutability of reference equipment catalog
+  3. Browser DOM integrity (zero XSS execution)
+  4. Repository hygiene (zero secrets, API keys, or PII)
+end note
+
+@enduml
